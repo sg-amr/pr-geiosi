@@ -19,53 +19,53 @@
 
 - 3.1: 入力
     - 3.1.1: `.http`ファイル形式ベースのテンプレートエンジンで任意のLLM APIのためのHTTPリクエストを表現する（モデルAPIスキーマ）
-```http
-POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=${GEMINI_API_KEY}"
-Content-Type: application/json
+        ```http
+        POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=${GEMINI_API_KEY}"
+        Content-Type: application/json
 
-{
-    "model": "models/gemini-4-hydrogen",
-    "input": "${PROMPT}",
-    "generation_config": {
-        "max_output_tokens": 65536,
-        "thinking_level": "high"
-    }
-}
-```
+        {
+            "model": "models/gemini-4-hydrogen",
+            "input": "${PROMPT}",
+            "generation_config": {
+                "max_output_tokens": 65536,
+                "thinking_level": "high"
+            }
+        }
+        ```
     - 3.1.2: 独自の`.geiosi`ファイル形式でエージェントスケジュールを厳密に定義する
-```.geiosi
-// 言語文法は未定
-```
+        ```.geiosi
+        // 言語文法は未定
+        ```
     - 3.1.3: CLIツールの挙動でそのまま一通りに定まるツール呼び出し方法を、ツールごとに定義するTOML設定ファイル（ツールスキーマ）
-```grep.toml
-[tool]
-name = "grep"
-command = "grep"
-description = "パターンに一致する行をファイルや標準入力から検索して出力する"
-version_constraint = ">=3.0"
-
-[arguments]
-
-  [arguments.pattern]
-  type = "string"
-  flag = "-e"
-  flag_style = "separate" # "-e <pattern>" の形式を強制
-  required = true
-  exclusive_group = "pattern_source"
-  order = 10
-  description = "検索する正規表現パターン"
-
-  [arguments.pattern_file]
-  type = "file_path"
-  flag = "-f"
-  flag_style = "separate"
-  required = true
-  exclusive_group = "pattern_source"
-  order = 10
-  description = "1行ごとにパターンが記述されたファイルのパス"
-
-/* ... */
-```
+        ```grep.toml
+        [tool]
+        name = "grep"
+        command = "grep"
+        description = "パターンに一致する行をファイルや標準入力から検索して出力する"
+        version_constraint = ">=3.0"
+        
+        [arguments]
+        
+          [arguments.pattern]
+          type = "string"
+          flag = "-e"
+          flag_style = "separate" # "-e <pattern>" の形式を強制
+          required = true
+          exclusive_group = "pattern_source"
+          order = 10
+          description = "検索する正規表現パターン"
+        
+          [arguments.pattern_file]
+          type = "file_path"
+          flag = "-f"
+          flag_style = "separate"
+          required = true
+          exclusive_group = "pattern_source"
+          order = 10
+          description = "1行ごとにパターンが記述されたファイルのパス"
+        
+        /* ... */
+        ```
     - 3.1.4: コマンドラインの--helpコマンドの文字列(tomlファイルの自動生成のため)
     - 3.1.5: ツールスキーマ・モデルAPIスキーマのレジストリに見立てた、Githubレポジトリからの最新のスキーマのダウンロード・同期
     - 3.1.6: LLM APIの呼び出し・結果の取得
